@@ -1,0 +1,104 @@
+{% extends 'ManageCash/base.html' %}
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+
+    <!-- Page Header -->
+    <div class="text-center mb-8">
+
+        <div class="text-6xl mb-4">
+            💵
+        </div>
+
+        <h2 class="text-3xl font-bold text-green-600">
+            Add Cash
+        </h2>
+
+        <p class="text-gray-500 mt-2">
+            Record your income and keep track of your earnings
+        </p>
+
+    </div>
+
+    <!-- Form Card -->
+    <div class="bg-white rounded-3xl shadow-xl p-8">
+
+        <form method="post" class="space-y-6">
+
+            {% csrf_token %}
+
+            <div>
+
+                <label
+                    for="source"
+                    class="block mb-2 text-sm font-medium text-gray-700">
+
+                    Income Source
+
+                </label>
+
+                <input
+                    type="text"
+                    name="source"
+                    id="source"
+                    required
+                    placeholder="Salary, Freelancing, Business..."
+                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none">
+
+            </div>
+
+            <div>
+
+                <label
+                    for="amount"
+                    class="block mb-2 text-sm font-medium text-gray-700">
+
+                    Amount
+
+                </label>
+
+                <input
+                    type="text"
+                    name="amount"
+                    id="amount"
+                    required
+                    placeholder="Enter amount"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none">
+
+            </div>
+
+            <div>
+
+                <label
+                    for="description"
+                    class="block mb-2 text-sm font-medium text-gray-700">
+
+                    Description
+
+                </label>
+
+                <textarea
+                    name="description"
+                    id="description"
+                    rows="4"
+                    placeholder="Additional details..."
+                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none"></textarea>
+
+            </div>
+
+            <button
+                type="submit"
+                class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold transition duration-300">
+
+                Add Income
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,85 @@
+{% extends 'ManageCash/base.html' %}
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+
+    <!-- Page Header -->
+    <div class="text-center mb-8">
+
+        <div class="text-6xl mb-4">
+            💳
+        </div>
+
+        <h2 class="text-3xl font-bold text-red-600">
+            Add Expense
+        </h2>
+
+        <p class="text-gray-500 mt-2">
+            Record your expenses and monitor your spending habits
+        </p>
+
+    </div>
+
+    <!-- Form Card -->
+    <div class="bg-white rounded-3xl shadow-xl p-8">
+
+        <form method="post" class="space-y-6">
+
+            {% csrf_token %}
+
+            <div>
+
+                <label
+                    for="description"
+                    class="block mb-2 text-sm font-medium text-gray-700">
+
+                    Expense Description
+
+                </label>
+
+                <input
+                    type="text"
+                    name="description"
+                    id="description"
+                    required
+                    placeholder="Food, Transport, Shopping..."
+                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none">
+
+            </div>
+
+            <div>
+
+                <label
+                    for="amount"
+                    class="block mb-2 text-sm font-medium text-gray-700">
+
+                    Amount
+
+                </label>
+
+                <input
+                    type="text"
+                    name="amount"
+                    id="amount"
+                    required
+                    placeholder="Enter amount"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none">
+
+            </div>
+
+            <button
+                type="submit"
+                class="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-semibold transition duration-300">
+
+                Add Expense
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

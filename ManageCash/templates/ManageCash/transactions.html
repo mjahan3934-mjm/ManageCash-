@@ -1,0 +1,126 @@
+{% extends 'ManageCash/base.html' %}
+{% block content %}
+
+<div class="mb-8">
+
+    <h2 class="text-3xl font-bold text-gray-800">
+        All Transactions
+    </h2>
+
+    <p class="text-gray-500 mt-2">
+        View your complete income and expense history
+    </p>
+
+</div>
+
+<div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+
+    <div class="px-6 py-5 border-b flex justify-between items-center">
+
+        <h3 class="text-xl font-bold text-gray-800">
+            Transaction History
+        </h3>
+
+        <!-- <span class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full text-sm font-medium">
+            Records
+        </span> -->
+
+    </div>
+
+    <div class="overflow-x-auto">
+
+        <table class="w-full">
+
+            <thead class="bg-indigo-600 text-white">
+
+                <tr>
+
+                    <th class="px-6 py-4 text-left">
+                        Type
+                    </th>
+
+                    <th class="px-6 py-4 text-left">
+                        Description
+                    </th>
+
+                    <th class="px-6 py-4 text-right">
+                        Amount
+                    </th>
+
+                    <th class="px-6 py-4 text-left">
+                        Date
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for it in items %}
+
+                <tr class="border-b hover:bg-gray-50 transition">
+
+                    <td class="px-6 py-4">
+
+                        {% if it.type == 'income' %}
+
+                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">
+                            Income
+                        </span>
+
+                        {% else %}
+
+                        <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-medium">
+                            Expense
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td class="px-6 py-4 text-gray-700">
+
+                        {% if it.type == 'income' %}
+                            {{ it.source }} {{ it.description }}
+                        {% else %}
+                            {{ it.description }}
+                        {% endif %}
+
+                    </td>
+
+                    <td class="px-6 py-4 text-right font-semibold">
+                        ৳ {{ it.amount }}
+                    </td>
+
+                    <td class="px-6 py-4 text-gray-500">
+                        {{ it.datetime }}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="4"
+                        class="text-center py-10 text-gray-500">
+
+                        No transactions available.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
